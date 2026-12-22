@@ -12,10 +12,12 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
+      - name: Fix CRLF line endings
+        run: sed -i 's/\r$//' gradlew
       - name: Grant execute permission
         run: chmod +x gradlew
       - name: Build APK
-        run: ./gradlew assembleDebug
+        run: ./gradlew assembleDebug --stacktrace
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
