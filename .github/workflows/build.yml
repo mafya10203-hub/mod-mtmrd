@@ -12,8 +12,19 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Install NDK + accept licenses
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager "ndk;25.2.9519653"
       - name: Fix CRLF line endings
-        run: sed -i 's/\r$//' gradlew
+        run: |
+          sed -i 's/\r$//' gradlew
+          sed -i 's/\r$//' gradle.properties
+          sed -i 's/\r$//' build.gradle
+          sed -i 's/\r$//' settings.gradle
+          sed -i 's/\r$//' app/build.gradle
       - name: Grant execute permission
         run: chmod +x gradlew
       - name: Build APK
